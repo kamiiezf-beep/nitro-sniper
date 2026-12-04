@@ -11,7 +11,7 @@
  * carries the account's real X-Super-Properties and cookies.
  */
 
-import { FluxDispatcher, RestAPI } from "@webpack/common";
+import { FluxDispatcher, RestAPI, showToast } from "@webpack/common";
 import definePlugin from "@utils/types";
 
 const GIFT_PATTERN = /(?:discord\.gift|discordapp\.com\/gifts|promos\.discord\.gg)\/([A-Za-z0-9_-]{16,32})/gi;
@@ -23,9 +23,12 @@ let listener: ((event: any) => void) | null = null;
 function say(message: string, failure = false) {
     console.log(`[NitroSniper] ${message}`);
     try {
-        Vencord.Api.Notifications.showToast({
-            message,
-            type: failure ? "failure" : "success",
+        // Discord's toast takes { text, variant }, not { message, type }. The
+        // old call was a different API's shape entirely, threw, and was eaten
+        // by this catch - so the plugin never actually toasted anything.
+        showToast({
+            text: message,
+            variant: failure ? "critical" : "success",
         });
     } catch {
         // notifications are a courtesy; the log line already happened
