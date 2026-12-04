@@ -1,0 +1,6 @@
+bin/
+obj/
+publish/
+config.json
+sniper.log
+*.log

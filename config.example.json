@@ -1,0 +1,14 @@
+{
+  "token": "",
+  "redeemChannelId": "",
+  "superProperties": "",
+  "locale": "en-US",
+  "timezone": "Europe/London",
+  "validateBeforeRedeem": true,
+  "redeemWorkers": 1,
+  "guilds": [],
+  "ignoredGuilds": [],
+  "browserHandoffOnCaptcha": true,
+  "logAllCodes": false,
+  "logFile": "sniper.log"
+}
